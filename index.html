@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enchanted Realms | Fantasy Adventures</title>
+<meta name="description" content="Enter Enchanted Realms, a magical fantasy world of princesses, dragons, fairies, wizards and adventures.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Georgia,serif;
+  color:white;
+  background:#100c2c;
+  overflow-x:hidden;
+}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:20px 7%;
+  background:#100c2c;
+  position:relative;z-index:10;
+}
+.logo{font-size:25px;color:#f7d98c;font-weight:bold}
+nav a{color:white;text-decoration:none;margin-left:22px}
+nav a:hover{color:#f7d98c}
+.hero{
+  min-height:90vh;display:flex;
+  flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;
+  padding:50px 20px;
+  position:relative;overflow:hidden;
+  background:
+   linear-gradient(to bottom,rgba(10,8,39,.2),#100c2c),
+   radial-gradient(ellipse at 50% 80%,#9b52c8,#36245e 45%,#11112f 85%);
+}
+.stars{
+ position:absolute;inset:0;pointer-events:none;
+ background-image:
+ radial-gradient(white 1px,transparent 1px),
+ radial-gradient(#e8d4ff 1px,transparent 1px);
+ background-size:90px 90px,130px 130px;
+ animation:twinkle 5s linear infinite;
+ opacity:.55;
+}
+@keyframes twinkle{50%{opacity:.15}}
+.hero h1{
+ font-size:clamp(42px,8vw,85px);
+ color:#ffe7a5;
+ text-shadow:0 0 25px #e6a8ff,0 5px 15px #000;
+ position:relative;
+}
+.hero p{font-size:20px;margin:20px;max-width:650px;line-height:1.7}
+.magic{
+ font-size:85px;margin:25px;
+ animation:float 3s ease-in-out infinite;
+ filter:drop-shadow(0 10px 20px #d58cff);
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotate(-3deg)}
+ 50%{transform:translateY(-20px) rotate(3deg)}
+}
+.btn{
+ padding:15px 30px;border:0;border-radius:30px;
+ background:linear-gradient(120deg,#f6d78b,#bd78e8);
+ color:#24113c;font-size:17px;font-weight:bold;
+ cursor:pointer;transition:.3s;
+}
+.btn:hover{transform:scale(1.08);box-shadow:0 0 25px #e8b8ff}
+section{padding:65px 7%;text-align:center}
+h2{font-size:38px;color:#ffe3a0;margin-bottom:25px}
+.intro{color:#d7cbea;font-size:18px;margin-bottom:35px}
+.cast{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:20px;
+}
+.card{
+ background:linear-gradient(145deg,#30234f,#17132e);
+ border:1px solid #8063a7;border-radius:20px;
+ padding:25px 15px;transition:.35s;
+ box-shadow:0 10px 25px #0005;
+}
+.card:hover{transform:translateY(-12px) rotateY(5deg);box-shadow:0 15px 35px #bd78e866}
+.avatar{
+ font-size:75px;display:block;margin-bottom:12px;
+ filter:drop-shadow(0 10px 8px #0008);
+ animation:float 4s ease-in-out infinite;
+}
+.card h3{color:#f8d995;margin-bottom:10px}
+.card p{color:#d5c9e8;line-height:1.5}
+.story{
+ max-width:850px;margin:auto;
+ background:linear-gradient(135deg,#342354,#191331);
+ border:1px solid #9b7bb8;border-radius:25px;
+ padding:35px;line-height:1.9;
+ box-shadow:0 15px 40px #0005;
+}
+.scene{
+ font-size:75px;margin:20px;
+ animation:float 3s infinite;
+}
+#storyText{font-size:19px;color:#eee2ff;min-height:120px}
+#sceneTitle{color:#ffdf9b;font-size:27px}
+.controls{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:25px}
+footer{padding:30px;text-align:center;background:#09071d;color:#c9b9df}
+@media(max-width:600px){
+ header{flex-direction:column;gap:15px}
+ nav a{margin:0 7px;font-size:14px}
+ section{padding:45px 5%}
+ .story{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✨ Enchanted Realms</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#characters">Characters</a>
+  <a href="#adventure">Adventure</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <div class="stars"></div>
+ <div class="magic">🏰 🐉 🧚</div>
+ <h1>Enchanted Realms</h1>
+ <p>
+  Beyond the clouds, beyond the stars,
+  a thousand magical worlds are waiting.
+  Enter a land where dragons fly,
+  fairies dance and legends come alive.
+ </p>
+ <button class="btn" onclick="document.getElementById('adventure').scrollIntoView({behavior:'smooth'})">
+  ✨ Enter the Magical World
+ </button>
+</div>
+
+<section id="characters">
+ <h2>Meet Our Magical Characters</h2>
+ <p class="intro">Every hero has a secret. Every creature has a story.</p>
+ <div class="cast">
+  <div class="card">
+   <span class="avatar">👸</span>
+   <h3>Aria</h3>
+   <p>The brave princess of Crystal Kingdom.</p>
+  </div>
+  <div class="card">
+   <span class="avatar">🐉</span>
+   <h3>Ember</h3>
+   <p>A friendly dragon with magical fire.</p>
+  </div>
+  <div class="card">
+   <span class="avatar">🧙</span>
+   <h3>Orion</h3>
+   <p>The ancient wizard of the stars.</p>
+  </div>
+  <div class="card">
+   <span class="avatar">🧚</span>
+   <h3>Lumi</h3>
+   <p>A fairy who controls the light.</p>
+  </div>
+  <div class="card">
+   <span class="avatar">🛡️</span>
+   <h3>Kael</h3>
+   <p>The fearless knight of the kingdom.</p>
+  </div>
+  <div class="card">
+   <span class="avatar">👑</span>
+   <h3>Nyx</h3>
+   <p>The mysterious Shadow Queen.</p>
+  </div>
+  <div class="card">
+   <span class="avatar">🦊</span>
+   <h3>Flick</h3>
+   <p>A clever talking fox who knows hidden paths.</p>
+  </div>
+  <div class="card">
+   <span class="avatar">🦄</span>
+   <h3>Starlight</h3>
+   <p>A magical unicorn from the rainbow valley.</p>
+  </div>
+ </div>
+</section>
+
+<section id="adventure">
+ <h2>🌙 The Lost Crystal</h2>
+ <p class="intro">An interactive fantasy adventure</p>
+ <div class="story">
+  <div class="scene" id="sceneEmoji">🏰✨</div>
+  <h3 id="sceneTitle">The Kingdom of Eldoria</h3>
+  <p id="storyText">
+   Once upon a time, in a kingdom above the clouds,
+   a magical crystal protected every living creature.
+   One mysterious night, the crystal disappeared.
+   Princess Aria must begin a journey to find it.
+  </p>
+  <div class="controls">
+   <button class="btn" onclick="previousScene()">⬅ Previous</button>
+   <button class="btn" onclick="nextScene()">Next Scene ➜</button>
+  </div>
+  <p id="sceneNumber" style="margin-top:20px;color:#f7d98c">Scene 1 of 6</p>
+ </div>
+</section>
+
+<footer>
+ ✨ Enchanted Realms – Where Every Dream Becomes an Adventure ✨
+ <p style="margin-top:10px">Created with HTML, CSS and JavaScript</p>
+</footer>
+
+<script>
+const scenes=[
+ {
+  emoji:"🏰✨",
+  title:"The Kingdom of Eldoria",
+  text:"Once upon a time, above the clouds, stood the beautiful kingdom of Eldoria. A glowing crystal protected its people. Princess Aria lived happily with her friends, until the crystal mysteriously vanished."
+ },
+ {
+  emoji:"👸🧚",
+  title:"The Fairy's Warning",
+  text:"Lumi the fairy arrived in Aria's room. 'The Shadow Queen has stolen the Crystal!' she whispered. 'Without it, our magical world will slowly disappear.' Aria decided to save her kingdom."
+ },
+ {
+  emoji:"🐉🔥",
+  title:"The Dragon's Secret",
+  text:"In the mountains, Aria met Ember, a friendly dragon. Ember revealed a secret passage through the enchanted forest. Together they flew into the clouds, searching for the lost crystal."
+ },
+ {
+  emoji:"🧙🔮",
+  title:"The Wizard's Prophecy",
+  text:"Deep inside the forest, Orion the wizard showed them a magical map. He warned them that Nyx had hidden the crystal in her dark castle. Only courage, friendship and kindness could defeat her magic."
+ },
+ {
+  emoji:"🛡️👑",
+  title:"The Shadow Castle",
+  text:"Kael the knight joined the team. They crossed the dark valley and reached Nyx's castle. The Shadow Queen challenged them, but Aria discovered that the darkness came from a broken magical heart."
+ },
+ {
+  emoji:"🌈🦄",
+  title:"The Crystal Returns",
+  text:"Aria offered Nyx friendship instead of revenge. The Shadow Queen finally understood the power of kindness. The crystal shone again, the kingdom returned to life, and all the magical creatures celebrated together!"
+ }
+];
+
+let current=0;
+
+function showScene(){
+ const s=scenes[current];
+ document.getElementById("sceneEmoji").textContent=s.emoji;
+ document.getElementById("sceneTitle").textContent=s.title;
+ document.getElementById("storyText").textContent=s.text;
+ document.getElementById("sceneNumber").textContent=
+ "Scene "+(current+1)+" of "+scenes.length;
+}
+
+function nextScene(){
+ current=(current+1)%scenes.length;
+ showScene();
+}
+
+function previousScene(){
+ current=(current-1+scenes.length)%scenes.length;
+ showScene();
+}
+</script>
+
+</body>
+</html>
